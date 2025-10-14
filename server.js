@@ -45,5 +45,4 @@ app.get("/weather", async (req, res) => {
   }
 });
 
-// ✅ Export the app (Vercel handles the listening)
 export default app;
