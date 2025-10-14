@@ -8,18 +8,18 @@ dotenv.config();
 
 const app = express();
 
-// Required to correctly handle file paths in ES modules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Middleware
-app.use(express.static(__dirname)); // Serve static files (index.html, style.css, index.js)
+// ✅ Serve static files from "public"
+app.use(express.static(path.join(__dirname, "public")));
 
-// Routes
+// ✅ Route to serve index.html
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
+  res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
+// ✅ Weather API route
 app.get("/weather", async (req, res) => {
   const city = req.query.city;
   const apiKey = process.env.API_KEY;
@@ -45,6 +45,5 @@ app.get("/weather", async (req, res) => {
   }
 });
 
-// ✅ Vercel does NOT need app.listen()
-// It automatically handles that for you
+// ✅ Export the app (Vercel handles the listening)
 export default app;
